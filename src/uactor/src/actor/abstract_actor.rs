@@ -129,6 +129,7 @@ where
     fn ask<A>(
         &self,
         f: impl FnOnce(tokio::sync::oneshot::Sender<A>) -> M,
-    ) -> impl std::future::Future<Output = Result<A, crate::data::data_publisher::DataPublisherErrors>>
-           + Send;
+    ) -> impl std::future::Future<
+        Output = Result<A, crate::data::data_publisher::DataPublisherErrors>,
+    > + Send;
 }

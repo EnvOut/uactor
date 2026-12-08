@@ -2,7 +2,7 @@ mod service;
 
 use proc_macro::TokenStream;
 use quote::quote;
-use syn::{parse_macro_input, DeriveInput, FnArg, ImplItem, ImplItemFn, ItemImpl, Pat};
+use syn::{DeriveInput, FnArg, ImplItem, ImplItemFn, ItemImpl, Pat, parse_macro_input};
 
 /// Derive macro for the `Message` trait. Implements `static_name()` returning the type name.
 ///

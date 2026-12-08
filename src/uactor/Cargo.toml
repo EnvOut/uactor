@@ -11,11 +11,10 @@ description = "The fastest and most modular actor system that doesn't force you 
 
 [dependencies]
 tokio = { workspace = true }
-tokio-stream = "0.1"
 futures = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
-paste = "1.0"
+pastey = "0.2.3"
 derive_more = { workspace = true }
 bytes = { version = "1", optional = true }
 uuid = { version = "1", optional = true }

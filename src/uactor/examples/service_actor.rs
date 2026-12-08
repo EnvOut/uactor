@@ -79,9 +79,7 @@ async fn logic_example(my_actor_ref: &MyActorMpscRef) -> anyhow::Result<()> {
     info!("failed sum = {failed:?}");
     assert_eq!(
         failed,
-        Err(my_actor::AppError(
-            "negative numbers are not supported"
-        ))
+        Err(my_actor::AppError("negative numbers are not supported"))
     );
 
     let last = my_actor_ref.ask_last_site_id().await?;

@@ -1,5 +1,5 @@
-use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU32, Ordering};
 use uactor::actor::abstract_actor::{Actor, MessageSender};
 use uactor::actor::context::{ActorContext, Context};
 use uactor::actor::message::Reply;

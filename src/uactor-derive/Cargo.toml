@@ -11,6 +11,6 @@ description = "Derive macros for uactor"
 proc-macro = true
 
 [dependencies]
-syn = { version = "2", features = ["full"] }
+syn = { version = "3.0.10", features = ["full"] }
 quote = "1"
 proc-macro2 = "1"

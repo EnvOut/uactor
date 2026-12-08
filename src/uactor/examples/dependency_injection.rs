@@ -27,8 +27,8 @@ mod messages {
 
 mod actor1 {
     use uactor::actor::abstract_actor::{Actor, MessageSender};
-    use uactor::actor::context::extensions::Service;
     use uactor::actor::context::Context;
+    use uactor::actor::context::extensions::Service;
     use uactor::dependency_injection::{Inject, InjectError};
     use uactor::system::System;
 
@@ -94,8 +94,8 @@ mod actor1 {
 
 mod actor2 {
     use uactor::actor::abstract_actor::{Actor, HandleResult, Handler};
-    use uactor::actor::context::extensions::Service;
     use uactor::actor::context::Context;
+    use uactor::actor::context::extensions::Service;
     use uactor::dependency_injection::{Inject, InjectError};
     use uactor::system::System;
 
@@ -239,7 +239,9 @@ async fn main() -> anyhow::Result<()> {
     println!("main: received {pong1:?} and {pong2:?} messages\n");
 
     // Case #2: send message#1 to actor1 and reply to actor2 without actor2 reference inside message#1
-    println!("-- Case #2: send message#1 to actor1 and reply to actor2 without actor2 reference inside message#1");
+    println!(
+        "-- Case #2: send message#1 to actor1 and reply to actor2 without actor2 reference inside message#1"
+    );
     actor1_ref.send(MessageWithoutReply("login:password".to_owned()))?;
 
     // wait for actors to finish

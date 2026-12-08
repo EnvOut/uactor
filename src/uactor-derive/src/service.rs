@@ -2,8 +2,8 @@ use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
 use quote::{format_ident, quote};
 use syn::{
-    parse_macro_input, parse_quote, Attribute, Error, FnArg, Ident, ImplItem, ImplItemFn, ItemImpl,
-    Pat, Result, ReturnType, Signature, Type,
+    Attribute, Error, FnArg, Ident, ImplItem, ImplItemFn, ItemImpl, Pat, Result, ReturnType,
+    Signature, Type, parse_macro_input, parse_quote,
 };
 
 pub fn service(attr: TokenStream, item: TokenStream) -> TokenStream {
@@ -436,22 +436,22 @@ fn method_kind(method: &ImplItemFn) -> MethodKind {
 fn receiver_kind(sig: &Signature) -> Result<ReceiverKind> {
     match sig.receiver() {
         None => Ok(ReceiverKind::None),
-        Some(receiver) => {
-            if receiver.colon_token.is_some() {
-                return Err(Error::new_spanned(
-                    receiver,
-                    "#[uactor::service] does not support explicit `self: Type` receivers",
-                ));
-            }
-            match (receiver.reference.is_some(), receiver.mutability.is_some()) {
-                (false, _) => Err(Error::new_spanned(
-                    receiver,
-                    "#[uactor::service] methods cannot take `self` by value",
-                )),
-                (true, false) => Ok(ReceiverKind::Ref),
-                (true, true) => Ok(ReceiverKind::Mut),
-            }
-        }
+        Some(receiver) => match &receiver.kind {
+            syn::ReceiverKind::Typed(_, _) => Err(Error::new_spanned(
+                receiver,
+                "#[uactor::service] does not support explicit `self: Type` receivers",
+            )),
+            syn::ReceiverKind::Value => Err(Error::new_spanned(
+                receiver,
+                "#[uactor::service] methods cannot take `self` by value",
+            )),
+            syn::ReceiverKind::Reference(_, _, None) => Ok(ReceiverKind::Ref),
+            syn::ReceiverKind::Reference(_, _, Some(_)) => Ok(ReceiverKind::Mut),
+            _ => Err(Error::new_spanned(
+                receiver,
+                "#[uactor::service] does not support this method receiver",
+            )),
+        },
     }
 }
 

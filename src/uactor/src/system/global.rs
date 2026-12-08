@@ -6,8 +6,8 @@ use crate::aliases::ActorName;
 use crate::dependency_injection::Inject;
 use crate::system::builder::SystemBuilder;
 use std::sync::{Arc, LazyLock};
-use tokio::sync::mpsc::UnboundedSender;
 use tokio::sync::RwLock;
+use tokio::sync::mpsc::UnboundedSender;
 use tokio::task::JoinHandle;
 
 static GLOBAL_SYSTEM: LazyLock<Arc<RwLock<System>>> =

@@ -1,7 +1,7 @@
 use crate::actor::abstract_actor::{Actor, Handler};
+use crate::actor::context::ActorContext;
 use crate::actor::context::actor_registry::{ActorRegistry, ActorRegistryErrors};
 use crate::actor::context::extensions::{ExtensionErrors, Extensions, Service};
-use crate::actor::context::ActorContext;
 use crate::actor::message::Message;
 use crate::actor::select::ActorSelect;
 use crate::aliases::ActorName;
@@ -139,7 +139,11 @@ impl System {
                             ctx.after_iteration();
 
                             if let Err(err) = res {
-                                tracing::error!("An error occurred while message handling by the \"{}\", error message: \"{}\"", ctx.get_name(), err);
+                                tracing::error!(
+                                    "An error occurred while message handling by the \"{}\", error message: \"{}\"",
+                                    ctx.get_name(),
+                                    err
+                                );
 
                                 ctx.on_error(&err);
                                 actor.on_error(&mut ctx, err).await;

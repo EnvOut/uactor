@@ -448,7 +448,9 @@ pub mod actor_registry {
 
     #[derive(thiserror::Error, Debug)]
     pub enum ActorRegistryErrors {
-        #[error("Actor {kind:?} with name: {actor_name:?} is not registered within system context {system_name:?}")]
+        #[error(
+            "Actor {kind:?} with name: {actor_name:?} is not registered within system context {system_name:?}"
+        )]
         NotRegisteredActor {
             system_name: Arc<str>,
             kind: String,

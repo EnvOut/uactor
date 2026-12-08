@@ -86,6 +86,7 @@ async fn unit_actor_ref_send() {
 
 #[test]
 fn unit_mixed_with_aliased() {
+    #[allow(unused)]
     struct MixedActor;
     impl Actor for MixedActor {
         type Context = Context;
@@ -95,6 +96,7 @@ fn unit_mixed_with_aliased() {
     }
 
     #[derive(uactor::Message)]
+    #[allow(unused)]
     struct DataMsg(pub String);
 
     impl Handler<DataMsg> for MixedActor {
